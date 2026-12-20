@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 13th Birthday, Harsh!</title>
+<style>
+:root{--pink:#ff5fa2;--purple:#7657e8;--ink:#24213b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff0f7,transparent 32%),radial-gradient(circle at 85% 20%,#e9e5ff,transparent 35%),linear-gradient(135deg,#fff8ef,#f4f0ff);min-height:100vh;overflow-x:hidden}
+main{max-width:960px;margin:auto;padding:28px 18px 60px;text-align:center}
+.hero{padding:42px 20px 30px;position:relative}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:var(--purple)}
+h1{font-size:clamp(2.5rem,8vw,5.8rem);line-height:.98;margin:14px 0;color:#613fcb;text-shadow:3px 4px 0 #ffd6e8}
+h1 span{display:block;color:#ff579a;font-size:.72em;margin-top:12px}
+.subtitle{font-size:1.15rem;color:#625b7b}
+.pill{display:inline-block;background:white;border:1px solid #eee3ff;border-radius:999px;padding:9px 16px;margin:10px 5px;font-weight:700}
+button,.upload-label{border:0;border-radius:999px;padding:12px 19px;font-weight:800;font-size:1rem;cursor:pointer;background:linear-gradient(120deg,var(--pink),var(--purple));color:white;box-shadow:0 7px 18px #8d62c533}
+button.secondary{background:white;color:#6247bd;border:1px solid #e5dcff;box-shadow:none}
+section{background:#ffffffc9;border:1px solid #fff;border-radius:26px;padding:24px;margin:20px 0;box-shadow:0 12px 35px #5d48a012}
+h2{margin:0 0 10px;color:#6549c7}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.photo{height:190px;border-radius:18px;background:linear-gradient(135deg,#ffe1ed,#e6e0ff);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#735eaa;font-weight:700}
+.photo img{width:100%;height:100%;object-fit:cover}
+.uploads{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+input[type=file]{display:none}
+.game-area{min-height:190px;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(#e9f7ff,#fff1f8);margin-top:15px}
+.balloon{position:absolute;bottom:-100px;width:54px;height:68px;border-radius:50% 50% 45% 45%;cursor:pointer;animation:rise 6s linear forwards;box-shadow:inset -8px -8px 0 #00000012}
+.balloon:after{content:"";position:absolute;left:25px;bottom:-13px;border-left:2px solid #777;height:18px}
+@keyframes rise{to{transform:translateY(-310px) rotate(10deg)}}
+.candle-wrap{font-size:3.5rem;margin:16px 0}
+.flame{display:inline-block;animation:flicker .5s infinite alternate;filter:drop-shadow(0 0 9px #ff9d35)}
+@keyframes flicker{to{transform:scale(.85) rotate(5deg)}}
+.message{font-size:1.15rem;line-height:1.7;max-width:680px;margin:12px auto}
+footer{padding:22px;color:#766d91;font-size:.9rem}
+#status{font-weight:700;color:#6549c7;min-height:24px}
+@media(max-width:600px){.photos{grid-template-columns:1fr 1fr}.photo{height:145px}.photo:last-child{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">A special day for a special boy</div>
+    <h1>Happy Birthday!<span>Harsh Sharma</span></h1>
+    <div class="subtitle">🎉 Level 13 unlocked! 🎉</div>
+    <div class="pill">🎂 13 years of awesome</div><div class="pill">⭐ Keep shining!</div>
+    <p><button id="musicBtn">▶ Play birthday music</button></p>
+    <small>Tap play for a cheerful birthday tune.</small>
+  </div>
+
+  <section>
+    <h2>📸 Harsh's special moments</h2>
+    <p>Add his photos below — they’ll appear in this birthday gallery.</p>
+    <div class="photos">
+      <div class="photo" id="slot1">Your favourite photo</div>
+      <div class="photo" id="slot2">A happy memory</div>
+      <div class="photo" id="slot3">Birthday star</div>
+    </div>
+    <div class="uploads">
+      <label class="upload-label">Add photos <input id="photoInput" type="file" accept="image/*" multiple></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎈 Balloon pop challenge</h2>
+    <p>Pop as many balloons as you can. How many can you get?</p>
+    <div class="pill">Popped: <span id="score">0</span></div>
+    <div class="game-area" id="gameArea" aria-label="Balloon popping game"></div>
+    <p><button id="startGame">Start balloon game</button></p>
+    <div id="status">Ready, birthday champ?</div>
+  </section>
+
+  <section>
+    <h2>🕯️ Make a wish!</h2>
+    <p>Tap the candle to blow it out and make your birthday wish.</p>
+    <div class="candle-wrap"><span id="flame" class="flame">🔥</span><span>🕯️</span></div>
+    <button class="secondary" id="blowBtn">Blow out the candle</button>
+    <p id="wishStatus">Close your eyes and make a big wish! ✨</p>
+  </section>
+
+  <section>
+    <h2>💌 A message for Harsh</h2>
+    <p class="message">Dear Harsh,</p>
+    <p class="message">Happy 13th Birthday! 🥳 May this new chapter bring you big smiles, amazing adventures, wonderful friends, and countless reasons to be happy. Keep being curious, brave, kind, and wonderfully you. Dream big, laugh loudly, and make this year unforgettable!</p>
+    <p class="message"><strong>Have the best birthday ever! 🎂🎁</strong></p>
+    <div style="font-size:2rem">🎉 🎈 🎁 ⭐ 🎂 ⭐ 🎁 🎈 🎉</div>
+  </section>
+  <footer>Made with lots of birthday love for Harsh Sharma 💜</footer>
+</main>
+<script>
+const input=document.getElementById('photoInput');
+input.addEventListener('change',()=>{
+  [...input.files].slice(0,3).forEach((file,i)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{const slot=document.getElementById('slot'+(i+1));slot.innerHTML='';const img=document.createElement('img');img.src=e.target.result;img.alt='Harsh birthday memory '+(i+1);slot.appendChild(img)};
+    reader.readAsDataURL(file);
+  });
+});
+let score=0,gameTimer=null;
+const area=document.getElementById('gameArea');
+const colors=['#ff6699','#8b6cf6','#ffbd4a','#4fc9c0','#ff805d'];
+function addBalloon(){
+  const b=document.createElement('button');b.className='balloon';b.type='button';b.setAttribute('aria-label','Pop balloon');
+  b.style.left=(Math.random()*85+3)+'%';b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration=(4+Math.random()*3)+'s';b.textContent='';
+  b.addEventListener('click',()=>{score++;document.getElementById('score').textContent=score;b.remove()});
+  area.appendChild(b);setTimeout(()=>b.remove(),7500);
+}
+document.getElementById('startGame').addEventListener('click',()=>{
+  clearInterval(gameTimer);area.innerHTML='';score=0;document.getElementById('score').textContent='0';
+  document.getElementById('status').textContent='Go, Harsh! Pop them all! 🎈';
+  addBalloon();gameTimer=setInterval(addBalloon,650);
+  setTimeout(()=>{clearInterval(gameTimer);document.getElementById('status').textContent='Amazing! You popped '+score+' balloon(s)! 🎉'},15000);
+});
+document.getElementById('blowBtn').addEventListener('click',()=>{
+  document.getElementById('flame').style.visibility='hidden';
+  document.getElementById('wishStatus').textContent='Wish sent to the universe! ✨ Happy Birthday, Harsh! ❤️';
+});
+let audioCtx=null,playing=false,loop=null;
+const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46];
+function playNote(freq,start){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(.13,start+.03);gain.gain.exponentialRampToValueAtTime(.0001,start+.28);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+.3);
+}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('musicBtn');
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')await audioCtx.resume();
+  if(playing){clearInterval(loop);playing=false;btn.textContent='▶ Play birthday music';return}
+  playing=true;btn.textContent='Ⅱ Pause birthday music';
+  const melody=()=>{const now=audioCtx.currentTime;notes.forEach((n,i)=>playNote(n,now+i*.32));};
+  melody();loop=setInterval(melody,notes.length*320+300);
+});
+</script>
+</body>
+</html>
